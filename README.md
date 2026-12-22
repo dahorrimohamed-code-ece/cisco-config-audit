@@ -11,6 +11,34 @@ Offline hardening check for Cisco IOS switch and router configurations. Python s
 - **Layer 2:** port security, BPDU guard, native VLAN 1 on trunks
 - **Logging:** no remote syslog server
 
+## Demo
+
+![Animated terminal demo](docs/demo.gif)
+
+The demo audits the same switch twice.
+
+- `samples/insecure.cfg` produces findings, each with the command that fixes it. For example, Telnet sends passwords in clear text, and the `public` SNMP community lets anyone who guesses it read device information.
+- `samples/hardened.cfg` applies the fixes and produces **0 findings**.
+
+<details><summary>Still image of the full output</summary>
+
+![Program output](docs/output.png)
+
+</details>
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[IOS config file] --> B[Split into blocks: global, interface, line]
+  B --> C[Global checks: passwords, SSH, HTTP, SNMP, logging]
+  B --> D[Line checks: Telnet, ACL, timeout]
+  B --> E[Interface checks: port security, BPDU guard, native VLAN]
+  C --> F[Findings sorted by severity, with the fix]
+  D --> F
+  E --> F
+```
+
 ## Use
 
 ```bash
